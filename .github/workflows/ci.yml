@@ -31,9 +31,9 @@ jobs:
         run: npm run perf-budget
       - name: CLI nos exemplos
         run: |
-          node bin/anuncio-clonado-radar.mjs examples/pagina-assinada.html --sw-conhecido /sw.js
-          node bin/anuncio-clonado-radar.mjs examples/pagina-exposta.html && exit 1 || test $? -eq 2
-          node bin/anuncio-clonado-radar.mjs examples/lista de candidatos-clone.json --json > /dev/null && exit 1 || test $? -eq 1
+          node bin/anuncio-clonado-radar.mjs examples/candidatos-oficiais.txt --marca LojaExemplo --dominio-oficial lojaexemplo.com.br
+          node bin/anuncio-clonado-radar.mjs examples/candidatos-clone.txt --marca LojaExemplo --dominio-oficial lojaexemplo.com.br && exit 1 || test $? -eq 2
+          node bin/anuncio-clonado-radar.mjs examples/candidatos-clone.txt --marca LojaExemplo --dominio-oficial lojaexemplo.com.br --json > /dev/null && exit 1 || test $? -eq 2
   fuzz-mutacao:
     name: Fuzz e mutacao
     runs-on: ubuntu-latest
