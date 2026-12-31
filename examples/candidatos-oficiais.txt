@@ -1,0 +1,2 @@
+lojaexemplo.com.br; Canal oficial da LojaExemplo;
+parceiro.com.br; revendedor autorizado;

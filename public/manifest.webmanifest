@@ -1,0 +1,76 @@
+{
+  "background_color": "#f6efe6",
+  "description": "Automação local que vigia domínios parecidos e anúncios com o nome da marca, pontua semelhança e monta candidato de denúncia com prova e data.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "../",
+  "lang": "pt-BR",
+  "name": "Anúncio Clonado Radar",
+  "scope": "../",
+  "screenshots": [
+    {
+      "form_factor": "wide",
+      "label": "Ferramenta de vigilância no computador",
+      "sizes": "1440x1100",
+      "src": "screenshots/desktop-1440.png",
+      "type": "image/png"
+    },
+    {
+      "form_factor": "narrow",
+      "label": "Ferramenta de vigilância no celular",
+      "sizes": "390x1400",
+      "src": "screenshots/mobile-390.png",
+      "type": "image/png"
+    }
+  ],
+  "short_name": "Radar Clone",
+  "shortcuts": [
+    {
+      "description": "Abre direto na ferramenta de vigilância",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icons/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Varrer agora",
+      "short_name": "Varrer",
+      "url": "../index.html#ferramenta"
+    },
+    {
+      "description": "Abre na área de manifesto, achados e roteiro",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icons/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Ver o resultado",
+      "short_name": "Resultado",
+      "url": "../index.html#resultado"
+    }
+  ],
+  "start_url": "../index.html",
+  "theme_color": "#7f1d1d"
+}

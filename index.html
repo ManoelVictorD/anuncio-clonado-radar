@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anúncio Clonado Radar: clone da sua loja no anúncio, denunciado com prova</title>
+<meta name="description" content="Automação local que vigia domínios parecidos e anúncios com o nome da sua marca, pontua semelhança e monta pacote de denúncia com prova e data, sem raspar conta de terceiro.">
+<meta name="theme-color" content="#7f1d1d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Anúncio Clonado Radar: clone da sua loja no anúncio, denunciado com prova">
+<meta property="og:description" content="Vigilância local de domínios parecidos e anúncios clonados, sem buscar URL alguma, com pacote de denúncia pronto.">
+<meta property="og:url" content="https://manoelvictord.github.io/anuncio-clonado-radar/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://manoelvictord.github.io/anuncio-clonado-radar/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Anúncio Clonado Radar", "url": "https://manoelvictord.github.io/anuncio-clonado-radar/", "description": "Vigilância local de domínios parecidos e anúncios clonados, com pacote de denúncia em português.", "inLanguage": "pt-BR", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="pular" href="#ferramenta">Pular para a ferramenta</a>
+<div class="casca">
+<aside class="painel-denuncia" tabindex="0" aria-label="Manifesto e caso que motiva a ferramenta">
+  <p class="selo">Automação local · IA Aplicada · Cybersecurity</p>
+  <h1>Anúncio<br>Clonado<br>Radar</h1>
+  <p class="sub">A loja falsa copia vitrine, preço e logo, compra anúncio com o nome da sua marca e o cliente lesado descobre antes de você. Informe marca, domínio oficial e a lista de candidatos: o radar pontua semelhança, gera variações para vigiar e monta o pacote de denúncia, sem raspar conta de terceiro e sem buscar URL alguma.</p>
+  <figure class="diagrama" aria-label="Diagrama animado: anúncios chegando a um portão de marca, um deles carimbado clonado">
+    <svg viewBox="0 0 300 210" role="img" aria-hidden="true">
+      <rect x="196" y="34" width="78" height="142" rx="4" class="portao"></rect>
+      <text x="235" y="62" text-anchor="middle" class="svg-titulo">MARCA</text>
+      <text x="235" y="80" text-anchor="middle" class="svg-texto">oficial</text>
+      <line x1="210" y1="96" x2="260" y2="96" class="svg-linha"></line>
+      <line x1="210" y1="110" x2="248" y2="110" class="svg-linha"></line>
+      <g class="caixa caixa-1"><rect x="18" y="30" width="58" height="40" rx="3"></rect><text x="47" y="55" text-anchor="middle">anúncio</text></g>
+      <g class="caixa caixa-2"><rect x="18" y="86" width="58" height="40" rx="3"></rect><text x="47" y="111" text-anchor="middle">domínio</text></g>
+      <g class="caixa caixa-3"><rect x="18" y="142" width="58" height="40" rx="3"></rect><text x="47" y="167" text-anchor="middle">vitrine</text></g>
+      <path d="M76 50 L196 70" class="rota rota-1"></path>
+      <path d="M76 106 L196 106" class="rota rota-2"></path>
+      <path d="M76 162 L196 142" class="rota rota-3"></path>
+      <g class="carimbo"><rect x="84" y="108" width="108" height="28" rx="3"></rect><text x="138" y="127" text-anchor="middle">CLONADO</text></g>
+    </svg>
+    <figcaption>Três sinais, uma marca, nenhum deles conferido: é esse desenho que o radar procura.</figcaption>
+  </figure>
+  <p class="caso"><strong>Dor que motiva a ferramenta:</strong> loja falsa clona vitrine, preço e logo de PME, compra anúncio da marca no Natal e a PME descobre pelo cliente lesado (análise de mercado de 24/12/2026). Pontuação de semelhança é sinal para conferir, não prova de fraude: a denúncia vai com prova, data e domínio oficial.</p>
+</aside>
+
+<main id="ferramenta" class="bancada-radar">
+  <section aria-labelledby="titulo-entrada" class="etapa-vigia">
+    <h2 id="titulo-entrada"><span class="passo">Passo 1</span> Informe marca e candidatos</h2>
+    <p class="ajuda">Uma linha por candidato: <code>dominio; texto do anuncio; preco logo</code>. Tudo é lido como texto: nenhuma URL é buscada e nenhuma conta de terceiro é raspada. A política de segurança da página bloqueia qualquer conexão de rede.</p>
+    <div class="exemplos" role="group" aria-label="Exemplos prontos">
+      <button type="button" data-exemplo="vulneravel">Exemplo: clones no Natal</button>
+      <button type="button" data-exemplo="seguro">Exemplo: só canais oficiais</button>
+      <button type="button" data-exemplo="lockfile">Exemplo: clone com isca no nome</button>
+    </div>
+    <label class="rotulo" for="entrada">Candidatos: domínio; anúncio; sinais</label>
+    <textarea id="entrada" rows="15" spellcheck="false" placeholder="lojaexemplo-oficial.com.br; Anuncio da marca; preco logo"></textarea>
+    <div class="grade-campos">
+      <div>
+        <label class="rotulo" for="sw-conhecidos">Sua marca</label>
+        <textarea id="sw-conhecidos" rows="3" spellcheck="false" placeholder="LojaExemplo"></textarea>
+      </div>
+      <div>
+        <label class="rotulo" for="hosts-confiaveis">Domínio oficial da loja</label>
+        <textarea id="hosts-confiaveis" rows="3" spellcheck="false" placeholder="lojaexemplo.com.br"></textarea>
+      </div>
+    </div>
+    <div class="acoes">
+      <button type="button" id="analisar" class="primario">Vigiar agora</button>
+      <label class="arquivo">Abrir arquivo<input type="file" id="arquivo" accept=".html,.json,.txt,.lock,.js,text/plain,application/json,text/html"></label>
+      <button type="button" id="limpar">Limpar</button>
+    </div>
+    <p id="estado" class="estado" role="status" aria-live="polite">Estado: aguardando entrada. Nenhum dado foi enviado a lugar algum.</p>
+    <details class="regras">
+      <summary>O que as regras R01 a R03 procuram</summary>
+      <ul>
+        <li><strong>R01</strong> clone provável: nome igual ou muito parecido, isca no domínio, anúncio com a marca, preço ou logo informados.</li>
+        <li><strong>R02</strong> suspeito alto para conferir e denunciar com prova.</li>
+        <li><strong>R03</strong> suspeito médio para acompanhar na próxima vigilância.</li>
+        <li>Domínio oficial declarado nunca pontua. Número trocado por letra e subdomínio empilhado contam como sinal.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section aria-labelledby="titulo-resultado" aria-busy="false" id="resultado" class="etapa-pacote">
+    <h2 id="titulo-resultado"><span class="passo">Passo 2</span> Candidatos, achados e denúncia</h2>
+    <div id="vazio" class="vazio">
+      <p><strong>Nenhuma vigilância ainda.</strong></p>
+      <p>Use um exemplo pronto ou informe marca, domínio oficial e candidatos. O resultado pontua cada domínio, lista os achados por severidade e monta o roteiro de denúncia na ordem de execução.</p>
+    </div>
+    <div id="painel" hidden>
+      <div class="nota-linha">
+        <div class="nota" aria-label="Nota da vigilância"><span id="nota-numero">-</span><small>/100</small></div>
+        <div>
+          <p id="classificacao" class="classificacao"></p>
+          <p id="resumo" class="resumo"></p>
+          <div class="barra" aria-hidden="true"><span id="barra-preenchida"></span></div>
+        </div>
+      </div>
+      <h3>Candidatos avaliados (nada buscado, nada raspado)</h3>
+      <ul id="inventario" class="manifesto"></ul>
+      <h3>Achados</h3>
+      <ul id="achados" class="achados"></ul>
+      <h3>Roteiro de denúncia com prova</h3>
+      <p class="ajuda">Marque cada passo ao concluir. O progresso fica só nesta página.</p>
+      <ol id="roteiro" class="roteiro"></ol>
+      <p id="progresso" class="progresso" role="status"></p>
+      <div class="acoes">
+        <button type="button" id="baixar" class="primario">Baixar pacote de denúncia em Markdown</button>
+        <button type="button" id="copiar">Copiar relatório</button>
+      </div>
+    </div>
+  </section>
+  <footer class="assinatura-radar">
+    <p><strong>Limite honesto:</strong> regra local classifica sinais da lista informada; ela não prova fraude nem ausência de clone fora da lista. Confira o registro oficial antes de denunciar. Código aberto MIT, zero dependência de runtime, CLI incluída para rodar no terminal e no CI.</p>
+    <p>Anúncio Clonado Radar · projeto de portfólio de Manoel Victor Duarte · <a href="https://github.com/ManoelVictorD/anuncio-clonado-radar">código no GitHub</a></p>
+  </footer>
+</main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

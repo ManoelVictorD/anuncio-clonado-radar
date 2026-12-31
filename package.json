@@ -1,0 +1,27 @@
+{
+  "name": "anuncio-clonado-radar",
+  "version": "1.0.0",
+  "description": "Automação local que vigia domínios parecidos e anúncios com o nome da marca, pontua semelhança e monta candidato de denúncia com prova e data.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manoel Victor Duarte",
+  "bin": {
+    "anuncio-clonado-radar": "bin/anuncio-clonado-radar.mjs"
+  },
+  "scripts": {
+    "design-lint": "node scripts/design-lint.mjs",
+    "test": "node --test tests/radar.test.js tests/ui.test.js tests/a132-qualidade.test.js tests/tabela-decisao-esp14.test.js",
+    "check": "node scripts/check.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "mutation": "node scripts/mutation.mjs",
+    "coverage": "node --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=90 --test tests/radar.test.js tests/ui.test.js tests/a132-qualidade.test.js tests/tabela-decisao-esp14.test.js",
+    "gate-visual": "node scripts/gate-visual.mjs",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "console-check": "node scripts/console-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
