@@ -1,38 +1,55 @@
-# Runbook de operacao
+# Operação do Anúncio Clonado Radar
 
-Operacao do anuncio-clonado-radar: pagina estatica no GitHub Pages, CLI
-local e nenhum servico operado com dado de usuario.
+Este radar não tem servidor para subir: ele é uma página estática no
+GitHub Pages mais uma CLI local em `bin/anuncio-clonado-radar.mjs`, e a
+análise roda inteira na máquina de quem cola a lista de candidatos.
+Operar, aqui, é manter três coisas fiéis: a página publicada, a fonte do
+caso que sustenta a dor e o pacote de denúncia que a PME leva à
+plataforma.
 
-## Sinais
+## Subida e republicação da página
 
-- Uptime horario em `.github/workflows/uptime.yml`: falha abre issue de
-  alerta e a recuperacao fecha o ciclo.
-- SLO numerico em `docs/SLO.md` e plano em `INCIDENT-RESPONSE.md`.
-- security.txt publicado em `public/.well-known/security.txt`.
+A publicação sai do workflow de Pages a cada push no `main`. Antes de
+empurrar qualquer mudança de interface, rode `npm test` e
+`npm run gate-visual` localmente: o gate confere axe, regressão visual
+com baseline, console silencioso e a matriz de larguras. Mudança no
+núcleo de pontuação (`src/lib/radar.js`) exige também `npm run mutation`,
+porque limiar mexido sem mutante morto é limiar sem prova.
 
-## Resposta
+## Saúde: o que olhar toda semana
 
-1. Confirmar o alcance: Pages, repositorio, dependencias ou workflows.
-2. Conter: reverter o commit pelo historico, desativar o workflow
-   afetado e rotacionar segredo exposto antes de qualquer outra coisa.
-3. Rollback: republicar a versao anterior da pagina; o drill de
-   rollback roda no CI com RTO medido (job Drill de rollback).
-4. Corrigir na mesma passada, com teste que reproduz o problema.
-5. Re-verificar CI no HEAD, Pages ao vivo e alertas abertos.
-6. Registrar o ocorrido no CHANGELOG com data e causa.
+O workflow `uptime.yml` confere a página de hora em hora e abre issue se
+o Pages parar de responder. O sinal que importa de verdade é outro: o
+frescor do caso fonte. `FONTE_CASO` em `src/lib/radar.js` vence em
+2027-03-31 e `scripts/check.mjs` reprova o CI depois dessa data, para a
+dor de dezembro de 2026 não virar número apodrecido na vitrine. SLO e
+orçamento de peso estão em `docs/SLO.md` e `scripts/perf-budget.mjs`.
 
-## Release
+## Diagnóstico por sintoma
 
-Tag SemVer dispara `.github/workflows/release.yml` com SBOM SPDX e
-atestacao de proveniencia. Correcao de release publicada sai em versao
-nova, nunca reescrevendo a tag.
+Clone óbvio pontuando baixo: reproduza com a lista de
+`examples/candidatos-clone.txt` e confira os sinais nomeados em
+`sinaisDoDominio` antes de mexer em limiar; sinal faltando é defeito de
+regra, limiar é só calibragem. Domínio oficial pontuando: é regressão
+grave, o teste de oficial em `tests/radar.test.js` tem que estar
+vermelho; não publique com ele verde por acidente. Página quebrada no
+celular: capture em 320 e 390 px pelo gate visual e compare com as
+baselines em `public/screenshots/` antes de culpar o CSS.
 
-## Postmortem sem culpa (ESP-10, 2026-12-23)
+## Rollback sem drama
 
-Incidente relevante fechado ganha registro escrito neste repositorio:
-impacto, linha do tempo, causas contribuintes e acoes preventivas com
-dono e prazo, revisado antes de fechar. Sem apontar pessoa como causa:
-o sistema e que falhou. Fonte do criterio: Google SRE Book, capitulo
-15, Postmortem Culture, inserido no catalogo em 2026-12-22. Superficie
-operada aqui: pagina e CLI locais que analisam material colado, sem rede. A licao vira criterio, teste ou trava
-quando couber, e o registro fica ligado ao commit da correcao.
+Página: republicar o commit anterior pelo workflow de Pages devolve a
+vitrine em minutos, e o drill em `scripts/drill-rollback.mjs` mede esse
+retorno no CI. Núcleo: reverter o commit da regra e rodar a bateria
+inteira, porque pontuação errada silenciosa é pior que página fora do
+ar. Release publicada nunca é reescrita: correção sai em versão nova
+pela tag, com SBOM do `release.yml`.
+
+## Escalação e registro
+
+Defeito comum vira issue com a lista de candidatos que reproduz, sem
+dado de cliente. Suspeita de segurança segue o relato privado do
+`SECURITY.md`. Incidente fechado ganha postmortem neste repositório com
+impacto, linha do tempo e ação preventiva com dono e prazo, no espírito
+do capítulo 15 do Google SRE Book: a falha é do sistema, não da pessoa.
+O mantenedor é o dono do repositório e quem decide limiar novo.
